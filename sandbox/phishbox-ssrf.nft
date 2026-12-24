@@ -1,0 +1,12 @@
+table inet phishbox_ssrf {
+chain forward {
+type filter hook forward priority -10; policy accept;
+iifname "docker0" ip daddr {
+127.0.0.0/8,
+10.0.0.0/8,
+172.16.0.0/12,
+192.168.0.0/16,
+169.254.169.254
+} drop
+}
+}
